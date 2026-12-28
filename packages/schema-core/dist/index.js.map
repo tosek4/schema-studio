@@ -1,0 +1,1 @@
+{"version":3,"sources":["../src/index.ts"],"sourcesContent":["export const CORE_VERSION = \"0.0.0\";"],"mappings":";AAAO,IAAM,eAAe;","names":[]}
