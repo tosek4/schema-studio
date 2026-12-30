@@ -5,7 +5,6 @@ function sameColumns(a: readonly string[], b: readonly string[]): boolean {
   return a.length === wanted.size && a.every((id) => wanted.has(id));
 }
 
-/** True when the columns are the primary key, a unique column, or a unique index. */
 export function isUniqueKey(table: Table, columnIds: readonly string[]): boolean {
   const primaryKey = Object.values(table.columns)
     .filter((c) => c.primaryKey)

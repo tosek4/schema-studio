@@ -3,7 +3,6 @@ import { COLUMN_TYPES, REFERENTIAL_ACTIONS, SCHEMA_VERSION } from "./constants";
 
 const IdSchema = z.string().min(1);
 
-/** A PostgreSQL-safe identifier: letters, digits, underscores, max 63 chars. */
 export const NameSchema = z
   .string()
   .min(1)
@@ -15,21 +14,17 @@ export const NameSchema = z
 
 export const ColumnTypeSchema = z.enum(COLUMN_TYPES);
 export const ReferentialActionSchema = z.enum(REFERENTIAL_ACTIONS);
-
 export const PositionSchema = z.object({ x: z.number(), y: z.number() });
 
 export const ColumnSchema = z.object({
   id: IdSchema,
   name: NameSchema,
   type: ColumnTypeSchema,
-  /** Only meaningful for varchar. */
   length: z.number().int().positive().nullable(),
   nullable: z.boolean(),
   primaryKey: z.boolean(),
   unique: z.boolean(),
-  /** Raw SQL expression, for example "now()" or "'active'". */
   defaultValue: z.string().nullable(),
-  /** Sort position inside the table. Ties are broken by id. */
   order: z.number(),
 });
 
@@ -50,7 +45,6 @@ export const TableSchema = z.object({
 
 export const ForeignKeySchema = z.object({
   id: IdSchema,
-  /** null means the exporter generates the constraint name. */
   name: NameSchema.nullable(),
   fromTableId: IdSchema,
   fromColumnIds: z.array(IdSchema).min(1),

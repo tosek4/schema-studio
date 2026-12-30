@@ -2,11 +2,6 @@ import type { ForeignKey, Schema } from "../model";
 import { SchemaOperationError } from "./errors";
 import { omitKey, requireColumn, requireTable } from "./internal";
 
-/**
- * Checks that the referenced tables and columns exist. Type and uniqueness
- * rules are reported by validateSchema, not enforced here, so the UI can
- * connect columns first and show problems afterwards.
- */
 export function addForeignKey(schema: Schema, fk: ForeignKey): Schema {
   if (schema.foreignKeys[fk.id]) {
     throw new SchemaOperationError(`Foreign key already exists: ${fk.id}`);

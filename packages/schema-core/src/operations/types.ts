@@ -1,6 +1,5 @@
 import type { Column, ColumnType, Position, ReferentialAction } from "../model";
 
-/** A column that has not been placed in a table yet, so it has no order. */
 export type NewColumn = Omit<Column, "order">;
 export type ColumnPatch = Partial<Omit<Column, "id" | "order">>;
 

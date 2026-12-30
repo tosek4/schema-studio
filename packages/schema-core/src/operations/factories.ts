@@ -29,7 +29,6 @@ export function createColumn(input: CreateColumnInput): NewColumn {
     name: input.name,
     type: input.type ?? "text",
     length: input.length ?? null,
-    // A primary key can never be null, so it is never created nullable.
     nullable: primaryKey ? false : (input.nullable ?? true),
     primaryKey,
     unique: input.unique ?? false,

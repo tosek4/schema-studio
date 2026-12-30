@@ -4,7 +4,6 @@ import { foreignKeyUsesColumn, omitKey, requireColumn, requireTable, withTable }
 import { nextColumnOrder } from "./selectors";
 import type { ColumnPatch, NewColumn } from "./types";
 
-/** Appends the column at the end of the table. */
 export function addColumn(schema: Schema, tableId: string, column: NewColumn): Schema {
   const table = requireTable(schema, tableId);
   if (table.columns[column.id]) {
@@ -23,11 +22,9 @@ export function updateColumn(
   const table = requireTable(schema, tableId);
   const column = requireColumn(table, columnId);
   const next: Column = { ...column, ...patch };
-  // Making a column a primary key also makes it not null, unless said otherwise.
   if (patch.primaryKey === true && patch.nullable === undefined) {
     next.nullable = false;
   }
-  // Length only applies to varchar, so leaving varchar clears it.
   if (patch.type !== undefined && patch.type !== "varchar" && patch.length === undefined) {
     next.length = null;
   }
@@ -48,10 +45,6 @@ export function moveColumn(
   });
 }
 
-/**
- * Removes the column, plus every foreign key that uses it and every index
- * that contains it, so the schema never keeps dangling references.
- */
 export function removeColumn(schema: Schema, tableId: string, columnId: string): Schema {
   const table = requireTable(schema, tableId);
   requireColumn(table, columnId);

@@ -18,7 +18,6 @@ export type IssueCode =
   | "fk_target_not_unique"
   | "fk_set_null_on_non_nullable";
 
-/** Which entities an issue is about, so the UI can highlight them. */
 export interface IssueRefs {
   tableId?: string;
   columnId?: string;

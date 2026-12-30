@@ -31,7 +31,6 @@ function checkSemantics(schema: Schema): ValidationIssue[] {
   return issues;
 }
 
-/** Checks both the shape (Zod) and the rules (references, types, uniqueness). */
 export function validateSchema(input: unknown): ValidationResult {
   const parsed = SchemaSchema.safeParse(input);
   if (!parsed.success) {

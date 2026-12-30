@@ -9,7 +9,6 @@ export function issue(
   return { severity, code, message, ...refs };
 }
 
-/** Index and foreign key names share one namespace, which keeps exports simple. */
 export function claimName(
   used: Set<string>,
   name: string | null,

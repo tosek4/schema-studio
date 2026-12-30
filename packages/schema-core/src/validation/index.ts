@@ -1,4 +1,3 @@
-// Public API of the validation module. The check-* files are internal.
 export type {
   IssueCode,
   IssueRefs,

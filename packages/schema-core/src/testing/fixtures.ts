@@ -9,7 +9,6 @@ import {
   createTable,
 } from "../operations";
 
-/** users (id, email, created_at) and posts (id, author_id, title, body), posts.author_id -> users.id */
 export function createBlogSchema(): Schema {
   let schema = createEmptySchema();
 

@@ -1,4 +1,3 @@
-// Public API of the operations module. Internal helpers are not exported.
 export { SchemaOperationError } from "./errors";
 export type {
   ColumnPatch,
