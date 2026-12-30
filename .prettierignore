@@ -1,0 +1,19 @@
+# Build & test output
+dist/
+build/
+coverage/
+.next/
+.turbo/
+
+# Generated or vendored files
+*.min.js
+public/vendor/
+
+# Re-include a specific file inside an ignored folder
+!coverage/sample.json
+
+
+
+node_modules
+
+pnpm-lock.yaml
