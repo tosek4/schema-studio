@@ -37,14 +37,11 @@ var ColumnSchema = z.object({
   id: IdSchema,
   name: NameSchema,
   type: ColumnTypeSchema,
-  /** Only meaningful for varchar. */
   length: z.number().int().positive().nullable(),
   nullable: z.boolean(),
   primaryKey: z.boolean(),
   unique: z.boolean(),
-  /** Raw SQL expression, for example "now()" or "'active'". */
   defaultValue: z.string().nullable(),
-  /** Sort position inside the table. Ties are broken by id. */
   order: z.number()
 });
 var TableIndexSchema = z.object({
@@ -62,7 +59,6 @@ var TableSchema = z.object({
 });
 var ForeignKeySchema = z.object({
   id: IdSchema,
-  /** null means the exporter generates the constraint name. */
   name: NameSchema.nullable(),
   fromTableId: IdSchema,
   fromColumnIds: z.array(IdSchema).min(1),
@@ -111,7 +107,6 @@ function createColumn(input) {
     name: input.name,
     type: input.type ?? "text",
     length: input.length ?? null,
-    // A primary key can never be null, so it is never created nullable.
     nullable: primaryKey ? false : input.nullable ?? true,
     primaryKey,
     unique: input.unique ?? false,
