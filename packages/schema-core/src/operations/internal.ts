@@ -1,7 +1,6 @@
 import type { Column, ForeignKey, Schema, Table } from "../model";
 import { SchemaOperationError } from "./errors";
 
-
 export function omitKey<T>(record: Record<string, T>, key: string): Record<string, T> {
   return Object.fromEntries(Object.entries(record).filter(([k]) => k !== key));
 }
